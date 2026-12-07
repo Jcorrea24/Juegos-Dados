@@ -96,9 +96,21 @@ main{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px
 .dice{margin:10px 0}
 .die{--ds:clamp(44px,9vw,60px)}
 }
-@media (max-width:600px){
-.bar{display:grid;grid-template-columns:44px minmax(0,1fr) 44px}
-.bar #back{grid-column:1;grid-row:1}
-.bar h1{grid-column:2;grid-row:1;min-width:0;text-align:center}
-.bar #snd{grid-column:3;grid-row:1}
-}
+
+.wheel-wrap{position:relative;width:min(100%,360px);aspect-ratio:1;margin:12px auto 16px}
+.wheel-wrap canvas{width:100%;height:100%;display:block}
+.pointer{position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:28px solid var(--primary);z-index:2;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.btnrow{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn.tonal{background:var(--pc);color:var(--text);box-shadow:none}
+.card .win{margin:0 0 16px}
+
+.game.c{background:#d9f2e3;color:#0b3a24}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .game.c{background:#245238;color:#c0efd2}}
+:root[data-theme="dark"] .game.c{background:#245238;color:#c0efd2}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:14px 0}
+.num{aspect-ratio:1;min-width:0;border:1px solid var(--outline);border-radius:8px;background:var(--surface);color:var(--text);font-size:clamp(11px,3.4vw,15px);font-weight:500;cursor:pointer;padding:0;position:relative}
+.num.taken{color:#fff;border-color:transparent}
+.num.sel{outline:2px dashed var(--text)}
+.num.hl{outline:3px solid var(--primary);transform:scale(1.18);z-index:1}
+.num.won{outline:3px solid #f5b400;transform:scale(1.18);z-index:1;animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+.pitem small{color:var(--muted);word-break:break-word}
